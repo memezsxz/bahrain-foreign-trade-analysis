@@ -16,20 +16,20 @@ exported_df_cols = ["year",
 ar_months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
              'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 
-wired_ar_months = ['01 يناير', '02 فبراير', '06 يونيو', '09 سبتمبر', '03 مارس', '05 مايو',
-                   '04 أبريل', '10 أكتوبر', '08 أغسطس', '11 نوفمبر', '07 يوليو', '12 ديسمبر']
+wired_ar_months = ['01 يناير', '02 فبراير', '03 مارس', '04 أبريل', '05 مايو', '06 يونيو', '07 يوليو', '08 أغسطس',
+                   '09 سبتمبر', '10 أكتوبر',  '11 نوفمبر',  '12 ديسمبر']
 
 def clean_imports(
-        dirty_df: pd.DataFrame,
-        trade_type: str,
-        mappings: dict,
-        year: int | None = None,
-        wired_month: bool = False,
-) -> pd.DataFrame:
+        dirty_df: pd.DataFrame, # original, uncleaned DataFrame
+        trade_type: str, # type of trade (re_export, export, import)
+        mappings: dict, # the mapping to edit things
+        year: int | None = None, # year of the dataset
+        wired_month: bool = False, # if months contain numbers and arabic names
+) -> pd.DataFrame: # return panda dataframe
     cleaned_df = pd.DataFrame(
         index=dirty_df.index,
         columns=exported_df_cols
-    )
+    ) # empty dataframe creation
 
     dirty_df = dirty_df.copy()
     dirty_df.columns = dirty_df.columns.str.strip()
