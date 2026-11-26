@@ -5,6 +5,7 @@ description = "Analyzing Bahrain imports and exports"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "ipykernel>=7.4.0",
     "pandas>=3.1.1",
     "plotly>=7.2.0",
 ]
