@@ -13,23 +13,51 @@ exported_df_cols = ["year",
                     "trade_type",
                     ]
 
-ar_months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
-             'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+ar_months = {
+    "يناير": 1,
+    "فبراير": 2,
+    "مارس": 3,
+    "أبريل": 4,
+    "ابريل": 4,
+    "إبريل": 4,
+    "مايو": 5,
+    "يونيو": 6,
+    "يوليو": 7,
+    "أغسطس": 8,
+    "اغسطس": 8,
+    "سبتمبر": 9,
+    "أكتوبر": 10,
+    "اكتوبر": 10,
+    "نوفمبر": 11,
+    "ديسمبر": 12,
+    "01 يناير": 1,
+    "02 فبراير": 2,
+    "03 مارس": 3,
+    "04 أبريل": 4,
+    "04 ابريل": 4,
+    "04 إبريل": 4,
+    "05 مايو": 5,
+    "06 يونيو": 6,
+    "07 يوليو": 7,
+    "08 أغسطس": 8,
+    "08 اغسطس": 8,
+    "09 سبتمبر": 9,
+    "10 أكتوبر": 10,
+    "10 اكتوبر": 10,
+    "11 نوفمبر": 11,
+    "12 ديسمبر": 12,
+}
 
-wired_ar_months = ['01 يناير', '02 فبراير', '03 مارس', '04 أبريل', '05 مايو', '06 يونيو', '07 يوليو', '08 أغسطس',
-                   '09 سبتمبر', '10 أكتوبر',  '11 نوفمبر',  '12 ديسمبر']
-
-def clean_imports(
-        dirty_df: pd.DataFrame, # original, uncleaned DataFrame
-        trade_type: str, # type of trade (re_export, export, import)
-        mappings: dict, # the mapping to edit things
-        year: int | None = None, # year of the dataset
-        wired_month: bool = False, # if months contain numbers and arabic names
-) -> pd.DataFrame: # return panda dataframe
+def clean_dirty(
+        dirty_df: pd.DataFrame,  # original, uncleaned DataFrame
+        trade_type: str,  # type of trade (re_export, export, import)
+        mappings: dict,  # the mapping to edit things
+        year: int | None = None,  # year of the dataset
+) -> pd.DataFrame:  # return panda dataframe
     cleaned_df = pd.DataFrame(
         index=dirty_df.index,
         columns=exported_df_cols
-    ) # empty dataframe creation
+    )  # empty dataframe creation
 
     dirty_df = dirty_df.copy()
     dirty_df.columns = dirty_df.columns.str.strip()
@@ -45,15 +73,15 @@ def clean_imports(
     cleaned_df.year = year if year is not None else dirty_df["السنة"]
 
     # month
-    months = wired_ar_months if wired_month else ar_months
+    cleaned_df["month"] = dirty_df["الشهر"].str.strip().map(ar_months)
+    # cleaned_df["month"].astype("Int64")
 
-    month_mapping = {
-        month: i + 1
-        for i, month in enumerate(months)
-    }
-
-    cleaned_df["month"] = dirty_df["الشهر"].map(month_mapping)
+    print(
+        dirty_df.loc[cleaned_df["month"].isna(), "الشهر"]
+        .unique()
+    )
 
     cleaned_df.trade_type = trade_type
 
     return cleaned_df
+
