@@ -71,119 +71,56 @@ def clean_dirty(
                 cleaned_df[target] = dirty_df[source]
 
     # year
-    cleaned_df.year = year if year is not None else dirty_df["السنة"]
+    if year != None:
+        cleaned_df.year = year
 
     # month
     cleaned_df["month"] = dirty_df["الشهر"].str.strip().map(ar_months)
     # cleaned_df["month"].astype("Int64")
-
-    print(
-        dirty_df.loc[cleaned_df["month"].isna(), "الشهر"]
-        .unique()
-    )
 
     cleaned_df.trade_type = trade_type
 
     return cleaned_df
 
 
-def map_commodity_name(df: pd.DataFrame) -> pd.DataFrame:
+def map_missing_names(
+    df: pd.DataFrame,
+    id_col: str,
+    name_col: str,
+    ar_name_col: str,
+    log: bool = False,
+) -> pd.DataFrame:
+
     df = df.copy()
 
-    print("BEFORE:")
-    print(f"Total NA commodity no.: {df.commodity_no.isna().sum()}")
-    print(f"Total NA commodity name: {df.commodity_name.isna().sum()}")
-    print(f"Total NA commodity ar name: {df.commodity_ar_name.isna().sum()}")
-    print("")
+    cols = [id_col, name_col, ar_name_col]
 
-    commodity_lookup_by_no = (
-        df
-        .dropna(subset=["commodity_name", "commodity_no"])
-        .drop_duplicates(subset=["commodity_no"])
-        .set_index("commodity_no")["commodity_name"]
-        .to_dict()
-    )
+    if log:
+        print("BEFORE:")
+        print(df[cols].isna().sum())
+        print()
 
-    df.commodity_name = (
-        df.commodity_name
-        .fillna(df.commodity_no.map(commodity_lookup_by_no))
-    )
+    # Lookup by ID, then by Arabic name
+    for lookup_col in [id_col, ar_name_col]:
 
-    print("AFTER ID LOOKUP:")
-    print(f"Total NA commodity no.: {df.commodity_no.isna().sum()}")
-    print(f"Total NA commodity name: {df.commodity_name.isna().sum()}")
-    print(f"Total NA commodity ar name: {df.commodity_ar_name.isna().sum()}")
-    print("")
+        lookup = (
+            df
+            .dropna(subset=[name_col, lookup_col])
+            .drop_duplicates(subset=[lookup_col])
+            .set_index(lookup_col)[name_col]
+            .to_dict()
+        )
 
-    commodity_lookup_by_ar_name = (
-        df
-        .dropna(subset=["commodity_name", "commodity_ar_name"])
-        .drop_duplicates(subset=["commodity_ar_name"])
-        .set_index("commodity_ar_name")["commodity_name"]
-        .to_dict()
-    )
+        df[name_col] = df[name_col].fillna(
+            df[lookup_col].map(lookup)
+        )
 
-    df.commodity_name = (
-        df.commodity_name
-        .fillna(df.commodity_ar_name.map(commodity_lookup_by_ar_name))
-    )
-
-    print("AFTER AR NAME LOOKUP:")
-    print(f"Total NA commodity no.: {df.commodity_no.isna().sum()}")
-    print(f"Total NA commodity name: {df.commodity_name.isna().sum()}")
-    print(f"Total NA commodity ar name: {df.commodity_ar_name.isna().sum()}")
+        if log:
+            print(f"AFTER {lookup_col.upper()} LOOKUP:")
+            print(df[cols].isna().sum())
+            print()
 
     return df
-
-
-def map_country_name(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.copy()
-
-    print("BEFORE:")
-    print(f"Total NA country code: {df.country_code.isna().sum()}")
-    print(f"Total NA country name: {df.country_name.isna().sum()}")
-    print(f"Total NA country ar name: {df.country_ar_name.isna().sum()}")
-    print("")
-
-    country_lookup_by_no = (
-        df
-        .dropna(subset=["country_name", "country_code"])
-        .drop_duplicates(subset=["country_code"])
-        .set_index("country_code")["country_name"]
-        .to_dict()
-    )
-
-    df.country_name = (
-        df.country_name
-        .fillna(df.country_code.map(country_lookup_by_no))
-    )
-
-    print("AFTER ID LOOKUP:")
-    print(f"Total NA country code: {df.country_code.isna().sum()}")
-    print(f"Total NA country name: {df.country_name.isna().sum()}")
-    print(f"Total NA country ar name: {df.country_ar_name.isna().sum()}")
-    print("")
-
-    country_lookup_by_ar_name = (
-        df
-        .dropna(subset=["country_name", "country_ar_name"])
-        .drop_duplicates(subset=["country_ar_name"])
-        .set_index("country_ar_name")["country_name"]
-        .to_dict()
-    )
-
-    df.country_name = (
-        df.country_name
-        .fillna(df.country_ar_name.map(country_lookup_by_ar_name))
-    )
-
-    print("AFTER AR NAME LOOKUP:")
-    print(f"Total NA country code: {df.country_code.isna().sum()}")
-    print(f"Total NA country name: {df.country_name.isna().sum()}")
-    print(f"Total NA country ar name: {df.country_ar_name.isna().sum()}")
-
-    return df
-
 
 # assisted by chat gpt for mappings dicts
 
