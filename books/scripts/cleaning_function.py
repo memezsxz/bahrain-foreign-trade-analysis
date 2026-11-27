@@ -85,3 +85,98 @@ def clean_dirty(
 
     return cleaned_df
 
+def map_commodity_name(df : pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+
+    print("BEFORE:")
+    print(f"Total NA commodity no.: {df.commodity_no.isna().sum()}")
+    print(f"Total NA commodity name: {df.commodity_name.isna().sum()}")
+    print(f"Total NA commodity ar name: {df.commodity_ar_name.isna().sum()}")
+    print("")
+
+    commodity_lookup_by_no = (
+        df
+        .dropna(subset=["commodity_name", "commodity_no"])
+        .drop_duplicates(subset=["commodity_no"])
+        .set_index("commodity_no")["commodity_name"]
+        .to_dict()
+    )
+
+    df.commodity_name = (
+        df.commodity_name
+        .fillna(df.commodity_no.map(commodity_lookup_by_no))
+    )
+
+    print("AFTER ID LOOKUP:")
+    print(f"Total NA commodity no.: {df.commodity_no.isna().sum()}")
+    print(f"Total NA commodity name: {df.commodity_name.isna().sum()}")
+    print(f"Total NA commodity ar name: {df.commodity_ar_name.isna().sum()}")
+    print("")
+
+    commodity_lookup_by_ar_name = (
+        df
+        .dropna(subset=["commodity_name", "commodity_ar_name"])
+        .drop_duplicates(subset=["commodity_ar_name"])
+        .set_index("commodity_ar_name")["commodity_name"]
+        .to_dict()
+    )
+
+    df.commodity_name = (
+        df.commodity_name
+        .fillna(df.commodity_ar_name.map(commodity_lookup_by_ar_name))
+    )
+
+    print("AFTER AR NAME LOOKUP:")
+    print(f"Total NA commodity no.: {df.commodity_no.isna().sum()}")
+    print(f"Total NA commodity name: {df.commodity_name.isna().sum()}")
+    print(f"Total NA commodity ar name: {df.commodity_ar_name.isna().sum()}")
+
+    return df
+
+def map_country_name(df : pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+
+    print("BEFORE:")
+    print(f"Total NA country code: {df.country_code.isna().sum()}")
+    print(f"Total NA country name: {df.country_name.isna().sum()}")
+    print(f"Total NA country ar name: {df.country_ar_name.isna().sum()}")
+    print("")
+
+    country_lookup_by_no = (
+        df
+        .dropna(subset=["country_name", "country_code"])
+        .drop_duplicates(subset=["country_code"])
+        .set_index("country_code")["country_name"]
+        .to_dict()
+    )
+
+    df.country_name = (
+        df.country_name
+        .fillna(df.country_code.map(country_lookup_by_no))
+    )
+
+    print("AFTER ID LOOKUP:")
+    print(f"Total NA country code: {df.country_code.isna().sum()}")
+    print(f"Total NA country name: {df.country_name.isna().sum()}")
+    print(f"Total NA country ar name: {df.country_ar_name.isna().sum()}")
+    print("")
+
+    country_lookup_by_ar_name = (
+        df
+        .dropna(subset=["country_name", "country_ar_name"])
+        .drop_duplicates(subset=["country_ar_name"])
+        .set_index("country_ar_name")["country_name"]
+        .to_dict()
+    )
+
+    df.country_name = (
+        df.country_name
+        .fillna(df.country_ar_name.map(country_lookup_by_ar_name))
+    )
+
+    print("AFTER AR NAME LOOKUP:")
+    print(f"Total NA country code: {df.country_code.isna().sum()}")
+    print(f"Total NA country name: {df.country_name.isna().sum()}")
+    print(f"Total NA country ar name: {df.country_ar_name.isna().sum()}")
+
+    return df
