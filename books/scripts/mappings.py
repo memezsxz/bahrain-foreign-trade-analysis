@@ -1,3 +1,16 @@
+exported_df_cols = ["year",
+                    "month",
+                    "commodity_no",
+                    "commodity_name",
+                    "commodity_ar_name",
+                    "country_code",
+                    "country_name",
+                    "country_ar_name",
+                    "price_bhd",
+                    "weight_kg",
+                    "trade_type",
+                    ]
+
 ar_months = {
     "يناير": 1,
     "فبراير": 2,

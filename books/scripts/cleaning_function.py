@@ -1,20 +1,11 @@
 import pandas as pd
 
-from books.scripts.mappings import ar_months, country_name_mapping, commodity_name_mapping, country_code_mapping
-
-exported_df_cols = ["year",
-                    "month",
-                    "commodity_no",
-                    "commodity_name",
-                    "commodity_ar_name",
-                    "country_code",
-                    "country_name",
-                    "country_ar_name",
-                    "price_bhd",
-                    "weight_kg",
-                    "trade_type",
-                    ]
-
+from books.scripts.mappings import (
+    ar_months,
+    country_name_mapping,
+    commodity_name_mapping,
+    country_code_mapping,
+    exported_df_cols)
 
 
 def clean_dirty(
@@ -52,13 +43,12 @@ def clean_dirty(
 
 
 def map_missing_names(
-    df: pd.DataFrame,
-    id_col: str,
-    name_col: str,
-    ar_name_col: str,
-    log: bool = False,
+        df: pd.DataFrame,
+        id_col: str,
+        name_col: str,
+        ar_name_col: str,
+        log: bool = False,
 ) -> pd.DataFrame:
-
     df = df.copy()
 
     cols = [id_col, name_col, ar_name_col]
@@ -90,8 +80,8 @@ def map_missing_names(
 
     return df
 
-# assisted by chat gpt for mappings dicts
 
+# assisted by chat gpt for mappings dicts
 
 
 def map_missing_countries(df: pd.DataFrame) -> pd.DataFrame:
@@ -107,11 +97,11 @@ def map_missing_countries(df: pd.DataFrame) -> pd.DataFrame:
 
     return df
 
-def map_missing_commodities(
-    df: pd.DataFrame,
-    log: bool = False
-) -> pd.DataFrame:
 
+def map_missing_commodities(
+        df: pd.DataFrame,
+        log: bool = False
+) -> pd.DataFrame:
     df = df.copy()
 
     if log:
