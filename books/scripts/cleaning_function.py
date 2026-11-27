@@ -212,11 +212,30 @@ country_name_mapping = {
     "سان مارينو": "SAN MARINO",
     "جزيرة مايوت": "MAYOTTE",
 
+    "باراغواي": "PARAGUAY",
+    "موزامبيق": "MOZAMBIQUE",
+    "غامبيا": "GAMBIA",
+    "غينيا": "GUINEA",
+    "مالاوي": "MALAWI",
+    "مالي": "MALI",
+    "ترينيداد وتوباجو": "TRINIDAD AND TOBAGO",
+    "هايتي": "HAITI",
+    "كوبا": "CUBA",
+    "السلفادور": "EL SALVADOR",
+    "سانت لوسيا": "SAINT LUCIA",
+    "ايسلندا": "ICELAND",
+    "توغو": "TOGO",
+    "أنغيلا": "ANGUILLA",
+    "جزر العذراء البريطانية": "BRITISH VIRGIN ISLANDS",
+    "جنوب السودان": "SOUTH SUDAN",
+    "غويانا": "GUYANA",
+    "غرينلاند": "GREENLAND",
+    "عذراء جزيرة الامريكية": "UNITED STATES VIRGIN ISLANDS",
+
     # eng
     "VANUATU": "VANUATU",
     "TUVALU": "TUVALU",
     "MARSHALL ISLANDS": "MARSHALL ISLANDS",
-
 }
 
 country_code_mapping = {
@@ -244,11 +263,30 @@ country_code_mapping = {
     "سان مارينو": "SM",
     "جزيرة مايوت": "YT",
 
+    "باراغواي": "PY",
+    "موزامبيق": "MZ",
+    "غامبيا": "GM",
+    "غينيا": "GN",
+    "مالاوي": "MW",
+    "مالي": "ML",
+    "ترينيداد وتوباجو": "TT",
+    "هايتي": "HT",
+    "كوبا": "CU",
+    "السلفادور": "SV",
+    "سانت لوسيا": "LC",
+    "ايسلندا": "IS",
+    "توغو": "TG",
+    "أنغيلا": "AI",
+    "جزر العذراء البريطانية": "VG",
+    "جنوب السودان": "SS",
+    "غويانا": "GY",
+    "غرينلاند": "GL",
+    "عذراء جزيرة الامريكية": "VI",
+
     # eng
     "VANUATU": "VU",
     "TUVALU": "TV",
     "MARSHALL ISLANDS": "MH",
-
 }
 
 
