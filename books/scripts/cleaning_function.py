@@ -48,6 +48,7 @@ ar_months = {
     "12 ديسمبر": 12,
 }
 
+
 def clean_dirty(
         dirty_df: pd.DataFrame,  # original, uncleaned DataFrame
         trade_type: str,  # type of trade (re_export, export, import)
@@ -85,7 +86,8 @@ def clean_dirty(
 
     return cleaned_df
 
-def map_commodity_name(df : pd.DataFrame) -> pd.DataFrame:
+
+def map_commodity_name(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
 
     print("BEFORE:")
@@ -133,7 +135,8 @@ def map_commodity_name(df : pd.DataFrame) -> pd.DataFrame:
 
     return df
 
-def map_country_name(df : pd.DataFrame) -> pd.DataFrame:
+
+def map_country_name(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
 
     print("BEFORE:")
@@ -178,5 +181,86 @@ def map_country_name(df : pd.DataFrame) -> pd.DataFrame:
     print(f"Total NA country code: {df.country_code.isna().sum()}")
     print(f"Total NA country name: {df.country_name.isna().sum()}")
     print(f"Total NA country ar name: {df.country_ar_name.isna().sum()}")
+
+    return df
+
+
+# assisted by chat gpt for mappings dicts
+
+country_name_mapping = {
+    "ناميبيا": "NAMIBIA",
+    "جزر ماريانا الشمالية": "NORTHERN MARIANA ISLANDS",
+    "سوازيلاند": "ESWATINI",
+    "أفغانستان": "AFGHANISTAN",
+    "انتيغوا وبربودا": "ANTIGUA AND BARBUDA",
+    "جزر مارشال": "MARSHALL ISLANDS",
+    "سيراليون": "SIERRA LEONE",
+    "فانواتو": "VANUATU",
+    "جمهورية أفريقيا الوسطى": "CENTRAL AFRICAN REPUBLIC",
+    "زيمبابوي": "ZIMBABWE",
+    "جامايكا": "JAMAICA",
+    "بنين": "BENIN",
+    "جزر البهاما": "BAHAMAS",
+    "غوام": "GUAM",
+    "صربيا والجبل الاسود": "SERBIA AND MONTENEGRO",
+    "زامبيا": "ZAMBIA",
+    "سانت فنسنت وغرينادين": "SAINT VINCENT AND THE GRENADINES",
+    "توفالو": "TUVALU",
+    "بوليفيا": "BOLIVIA",
+    "برمودا": "BERMUDA",
+    "جزر كايمان": "CAYMAN ISLANDS",
+    "سان مارينو": "SAN MARINO",
+    "جزيرة مايوت": "MAYOTTE",
+
+    # eng
+    "VANUATU": "VANUATU",
+    "TUVALU": "TUVALU",
+    "MARSHALL ISLANDS": "MARSHALL ISLANDS",
+
+}
+
+country_code_mapping = {
+    "ناميبيا": "NA",
+    "جزر ماريانا الشمالية": "MP",
+    "سوازيلاند": "SZ",
+    "أفغانستان": "AF",
+    "انتيغوا وبربودا": "AG",
+    "جزر مارشال": "MH",
+    "سيراليون": "SL",
+    "فانواتو": "VU",
+    "جمهورية أفريقيا الوسطى": "CF",
+    "زيمبابوي": "ZW",
+    "جامايكا": "JM",
+    "بنين": "BJ",
+    "جزر البهاما": "BS",
+    "غوام": "GU",
+    "صربيا والجبل الاسود": "CS",
+    "زامبيا": "ZM",
+    "سانت فنسنت وغرينادين": "VC",
+    "توفالو": "TV",
+    "بوليفيا": "BO",
+    "برمودا": "BM",
+    "جزر كايمان": "KY",
+    "سان مارينو": "SM",
+    "جزيرة مايوت": "YT",
+
+    # eng
+    "VANUATU": "VU",
+    "TUVALU": "TV",
+    "MARSHALL ISLANDS": "MH",
+
+}
+
+
+def map_missing_countries(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+
+    df["country_name"] = df["country_name"].fillna(
+        df["country_ar_name"].map(country_name_mapping)
+    )
+
+    df["country_code"] = df["country_code"].fillna(
+        df["country_ar_name"].map(country_code_mapping)
+    )
 
     return df
