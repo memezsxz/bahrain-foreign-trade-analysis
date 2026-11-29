@@ -46,6 +46,7 @@ ar_months = {
     "12 ديسمبر": 12,
 }
 
+# assisted by chat gpt
 country_name_mapping = {
     "ناميبيا": "NAMIBIA",
     "جزر ماريانا الشمالية": "NORTHERN MARIANA ISLANDS",
