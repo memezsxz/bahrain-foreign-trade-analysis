@@ -1,3 +1,4 @@
+# made by ai
 """
 Plotly theme matching the "metro map" presentation template.
 
