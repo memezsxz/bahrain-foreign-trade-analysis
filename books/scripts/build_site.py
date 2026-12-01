@@ -7,8 +7,10 @@ Published by .github/workflows/pages.yml (Settings -> Pages -> Source: GitHub Ac
 """
 import html
 import json
+import os
 import re
 import shutil
+import subprocess
 import zipfile
 from pathlib import Path
 
@@ -40,7 +42,18 @@ COLUMNS = [
 ]
 
 SITE_TITLE = "Bahrain Non-Oil Trade"
-REPO_URL = "https://github.com/memezsxz/bahrain-foreign-trade-analysis"
+REPO = "https://github.com/memezsxz/bahrain-foreign-trade-analysis"
+
+
+def current_branch():
+    """Branch being published: set by GitHub Actions, otherwise the local git branch."""
+    if os.environ.get("GITHUB_REF_NAME"):
+        return os.environ["GITHUB_REF_NAME"]
+    result = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True)
+    return result.stdout.strip() or "master"
+
+
+REPO_URL = f"{REPO}/tree/{current_branch()}"   # the sidebar's GitHub link opens this branch
 GITHUB_ICON = (  # GitHub mark (Octicons), inline so it needs no external file
     '<svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M8 0c4.42 0 8 '
     '3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 '
@@ -112,6 +125,8 @@ nav.side .brand {
   font-family: "Archivo Black", "Arial Black", sans-serif; font-size: 18px; line-height: 1.2;
   text-decoration: none; margin: 0 0 18px 4px;
 }
+nav.side .stops { display: flex; flex-direction: column; gap: 4px; }
+nav.side .menu-toggle { display: none; }
 nav.side .stop {
   display: block; padding: 7px 12px; border-left: 5px solid var(--c); border-radius: 4px;
   font-size: 14px; text-decoration: none; color: var(--muted);
@@ -221,19 +236,27 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px
 .cell, .input, .output_wrapper, .output_area, .output_subarea, .input_area { min-width: 0; max-width: 100%; }
 .input_area, .output_subarea, .text_cell_render table, main > table { overflow-x: auto; }
 .text_cell_render table, main > table { display: block; width: fit-content; max-width: 100%; }
-/* small screens: the sidebar becomes a scrollable bar at the top */
+/* small screens: the sidebar becomes a top bar with a menu button */
 @media (max-width: 900px) {
   body { padding-left: 0; }
   nav.side {
-    position: sticky; bottom: auto; width: auto; flex-direction: row; align-items: center; gap: 6px;
-    overflow-x: auto; padding: 10px 16px; border-right: none; border-bottom: 5px solid var(--accent);
+    position: sticky; bottom: auto; width: auto; max-height: 100vh; overflow-y: auto;
+    flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px; border-right: none; border-bottom: 5px solid var(--accent);
   }
-  nav.side .brand { margin: 0 10px 0 0; font-size: 15px; white-space: nowrap; }
-  nav.side .stop { white-space: nowrap; padding: 5px 10px; }
-  nav.side .credits { margin: 0 0 0 auto; padding: 0 0 0 10px; border-top: none; }
-  nav.side .credits .made-by { display: none; }   /* keep just the GitHub icon in the top bar */
-  nav.side .repo { margin-top: 0; }
-  nav.side .repo span { display: none; }
+  nav.side .brand { margin: 0; font-size: 15px; }
+  nav.side .menu-toggle {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    padding: 7px 12px; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper);
+    font: 600 14px/1 Inter, sans-serif; color: var(--ink);
+  }
+  nav.side .menu-toggle .bar { width: 5px; height: 16px; border-radius: 2px; background: var(--accent); }
+  nav.side .menu-toggle .chevron { transition: transform 0.2s; }
+  nav.side.open .menu-toggle .chevron { transform: rotate(180deg); }
+  nav.side .stops, nav.side .credits { display: none; width: 100%; }
+  nav.side.open .stops { display: flex; padding-top: 6px; }
+  nav.side.open .credits { display: block; margin: 6px 0 4px; }
+  nav.side .stop { padding: 11px 14px; font-size: 15px; }
   main { padding: 20px 16px 48px; }
   .findings { padding: 2px 16px 12px; }
   h1 { font-size: 26px; }
@@ -268,10 +291,19 @@ PAGE = """<!doctype html>
 
 
 def nav_bar(current=None):
-    links = [f'<a class="brand" href="index.html">{SITE_TITLE}</a>']
-    for name, label, color in NOTEBOOKS + [DATA_PAGE]:
+    pages = NOTEBOOKS + [DATA_PAGE]
+    current_label = next((label for name, label, _ in pages if name == current), "Home")
+    links = [
+        f'<a class="brand" href="index.html">{SITE_TITLE}</a>',
+        # phones only: shows the current page and opens the full list
+        f'<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-pages">'
+        f'<span class="bar"></span>{current_label}<span class="chevron">▾</span></button>',
+        '<div class="stops" id="site-pages">',
+    ]
+    for name, label, color in pages:
         cls = "stop current" if name == current else "stop"
         links.append(f'<a class="{cls}" style="--c: {color}" href="{name}.html">{label}</a>')
+    links.append("</div>")
     links.append(
         '<div class="credits">'
         f'<div class="made-by">Made by<b>{AUTHOR_LIST}</b></div>'
@@ -279,7 +311,10 @@ def nav_bar(current=None):
         f'{GITHUB_ICON.replace("width=\"22\" height=\"22\"", "width=\"16\" height=\"16\"")}<span>GitHub repository</span></a>'
         '</div>'
     )
-    return '<nav class="side">' + "".join(links) + "</nav>"
+    toggle = ("<script>document.querySelector('.menu-toggle').addEventListener('click', function () {"
+              "var nav = this.closest('nav'); nav.classList.toggle('open');"
+              "this.setAttribute('aria-expanded', nav.classList.contains('open'));});</script>")
+    return '<nav class="side">' + "".join(links) + "</nav>" + toggle
 
 
 def pager(i):
