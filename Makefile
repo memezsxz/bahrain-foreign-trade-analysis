@@ -10,10 +10,11 @@ NOTEBOOKS = 02_data_quality 03_trade_composition 04_trends_and_events \
 all: notebooks site
 
 # Re-run notebooks 02-08 in place (outputs are saved into the .ipynb files)
+# transport=ipc: kernel talks over local sockets instead of TCP (no "running over TCP" warning)
 notebooks:
 	cd books && for nb in $(NOTEBOOKS); do \
 		echo "running $$nb"; \
-		uv run jupyter nbconvert --to notebook --execute --inplace $$nb.ipynb || exit 1; \
+		uv run jupyter nbconvert --to notebook --execute --inplace --KernelManager.transport=ipc $$nb.ipynb || exit 1; \
 	done
 
 # Render the notebooks into docs/ (the GitHub Pages site)
@@ -22,4 +23,4 @@ site:
 
 # Rebuild the cleaned dataset from the raw CSVs (only needed when the raw data or cleaning changes)
 clean-data:
-	cd books && uv run jupyter nbconvert --to notebook --execute --inplace 01_data_cleaning.ipynb
+	cd books && uv run jupyter nbconvert --to notebook --execute --inplace --KernelManager.transport=ipc 01_data_cleaning.ipynb
