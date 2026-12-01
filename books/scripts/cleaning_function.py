@@ -1,6 +1,6 @@
 import pandas as pd
 
-from books.scripts.mappings import (
+from .mappings import (
     ar_months,
     country_name_mapping,
     commodity_name_mapping,

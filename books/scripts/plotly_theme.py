@@ -2,30 +2,49 @@
 """
 Plotly theme matching the "metro map" presentation template.
 
-Usage (Jupyter):
-    %load_ext autoreload
-    %autoreload 2
-    from metro_theme import use_metro
+Usage (Jupyter, kernel started in books/):
+    from scripts.plotly_theme import use_metro
     use_metro()                      # every figure uses the theme from now on
 
     # or, per figure only:
     fig.update_layout(template="metro")
 
-Colors were sampled directly from the title slide.
+use_metro() also stores every figure twice in the notebook: as an interactive
+Plotly figure (shown in JupyterLab) and as a static PNG (shown on GitHub, which
+cannot run the Plotly JavaScript).
+
+Colors updated to the exact theme values in the .pptx (theme1.xml / media SVGs).
 """
 import plotly.graph_objects as go
 import plotly.io as pio
 
 # --- Brand palette (sampled from the slide) ---------------------------------
-CREAM  = "#FCFAE5"   # slide background
-INK    = "#211F20"   # text, arrow, station dots
-RED    = "#EA5F5A"
-BLUE   = "#61A8C4"
-ORANGE = "#F3AB47"
-GREEN  = "#4CA761"
+CREAM  = "#FDF9E2"   # slide background = theme bg2/lt2 in the .pptx
+INK    = "#231F20"   # text, arrow, station dots
+RED    = "#FC2834"
+BLUE   = "#43AAC7"
+ORANGE = "#FEA000"
+GREEN  = "#00AA59"
 
-GRID   = "#E9E5CC"   # cream, a few steps darker – recessive gridlines
-MUTED  = "#6B675E"   # secondary text (tick labels, captions)
+DARKBLUE = "#3266A6"   # theme accent6
+
+
+def tint(color, amount):
+    """Mix a theme colour toward the background. amount=1 is the colour, 0 the background."""
+    c = [int(color.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    b = [int(CREAM.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    return "#%02X%02X%02X" % tuple(round(amount * x + (1 - amount) * y) for x, y in zip(c, b))
+
+
+GRID     = tint(INK, 0.09)   # recessive gridlines / empty tracks
+TRACK    = GRID
+NEUTRAL  = tint(INK, 0.18)   # "everything else" bars
+NEUTRAL2 = tint(INK, 0.30)
+MUTED    = tint(INK, 0.68)   # secondary text, 5.5:1 on the background
+def pale(color):             # ring-station fills
+    return tint(color, 0.22)
+
+
 
 # Order chosen so neighbouring series stay distinguishable for colour-blind
 # viewers (red and green are never adjacent).
@@ -39,7 +58,7 @@ DIVERGING  = [[0, "#1F5A73"], [0.25, BLUE], [0.5, "#E6E2CF"],
 # The slide uses a heavy grotesque; Archivo Black / Arial Black are the closest
 # widely-available matches. Swap in your exact brand font if you have it.
 TITLE_FONT = "Archivo Black, Arial Black, Helvetica Neue, Arial, sans-serif"
-BODY_FONT  = "Archivo, Helvetica Neue, Arial, sans-serif"
+BODY_FONT  = "Inter, Helvetica Neue, Arial, sans-serif"
 
 _axis = dict(
     showgrid=True, gridcolor=GRID, gridwidth=1,
@@ -58,8 +77,8 @@ metro = go.layout.Template(
         plot_bgcolor=CREAM,
         font=dict(family=BODY_FONT, color=INK, size=14),
         title=dict(
-            font=dict(family=TITLE_FONT, color=INK, size=30),
-            x=0.0, xanchor="left", xref="paper",
+            font=dict(family=TITLE_FONT, color=INK, size=24),
+            x=0.02, xanchor="left", xref="container",
             y=0.95, yanchor="top",
         ),
         xaxis=dict(_axis, showgrid=False),
@@ -89,7 +108,7 @@ metro = go.layout.Template(
     data=dict(
         # Thick "metro line" strokes with ink station dots, like the slide
         scatter=[go.Scatter(
-            line=dict(width=4, shape="spline", smoothing=0.6),
+            line=dict(width=4, shape="linear"),  # linear: no smoothing overshoot in analytical charts
             # No marker colour here: Plotly Express would read it as the
             # series colour and paint every line black.
             marker=dict(size=10, line=dict(color=CREAM, width=2)),
@@ -103,35 +122,20 @@ metro = go.layout.Template(
     ),
 )
 
+# Default size for exploratory figures (figures that set their own width/height keep it)
+metro.layout.width = 1000
+metro.layout.height = 600
+
 # Registered on every (re)load, so autoreload picks up edits to this file.
 pio.templates["metro"] = metro
 
 
-def use_metro():
-    """Make "metro" the default template for every figure from now on."""
+def use_metro(static_png: bool = True):
+    """Make "metro" the default template for every figure from now on.
+
+    static_png=True renders each figure as interactive Plotly + a PNG fallback,
+    so outputs remain visible when the notebook is viewed on GitHub.
+    """
     pio.templates.default = "metro"
-
-
-
-
-if __name__ == "__main__":
-    use_metro()
-    # Quick preview
-    from plotly.subplots import make_subplots
-    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"]
-    fig = make_subplots(rows=1, cols=2, horizontal_spacing=0.1,
-                        subplot_titles=("Riders by line", "Q3 revenue"))
-    lines = {"Red": [12, 14, 13, 17, 19, 22, 21, 24],
-             "Blue": [8, 9, 11, 12, 12, 14, 16, 17],
-             "Orange": [5, 6, 6, 8, 10, 9, 11, 13],
-             "Green": [3, 4, 5, 5, 6, 8, 9, 10]}
-    for name, ys in lines.items():
-        fig.add_scatter(x=months, y=ys, name=name, mode="lines+markers",
-                        row=1, col=1)
-    fig.add_bar(x=["North", "South", "East", "West"], y=[42, 35, 28, 19],
-                marker_color=[RED, BLUE, ORANGE, GREEN], showlegend=False,
-                row=1, col=2)
-    fig.update_annotations(font=dict(family=TITLE_FONT, size=16), yshift=8)
-    fig.update_layout(title="Presentation chart", width=1600, height=900)
-    fig.write_image("metro_preview.png", scale=1)
-    print("wrote metro_preview.png")
+    if static_png:
+        pio.renderers.default = "plotly_mimetype+png"

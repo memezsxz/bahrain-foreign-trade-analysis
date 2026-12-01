@@ -1,31 +1,56 @@
-# Bahrain Imports & Exports Analysis
+# Bahrain Non-Oil Trade and the 2026 Regional Conflict
 
-Analysis of Bahrain's non-oil trade (imports, exports, re-exports) from 2019 to 2026, and how regional events affected it.
+Analysis of Bahrain's non-oil trade (imports, domestic exports and re-exports), January 2021 – September 2026, and of how the 2026 regional conflict (the blockage of the Strait of Hormuz) affected trading partners, commodities and supply relationships.
 
-## Questions
+**Research by Maryam Fadhel & Batool Alsayed.** Data: Bahrain Open Data Portal, Information & eGovernment Authority (iGA).
 
-- What does Bahrain trade, and with whom?
-- How did trade change between 2025 and 2026?
-- Which countries and commodity categories were hit hardest by regional events?
-- How did trade with GCC countries compare to trade with non-GCC countries during the conflict?
+## Research question
 
-## Project Structure
+The 2026 regional conflict raised concerns about Bahrain's supply-chain resilience. This study compares February–September 2026 with February–September 2025 to identify the most affected commodities, trading partners and potential supply-chain vulnerabilities.
+
+## Key findings
+
+| | |
+|---|---|
+| **55.7%** | Imports' share of non-oil trade value before the conflict (Feb–Sep 2025) |
+| **−26.3%** | Change in total non-oil trade, Feb–Sep 2026 vs 2025 |
+| **+21.7% / −35.4%** | Imports from GCC partners vs from all other partners |
+| **+0.3% / −47.5%** | Domestic exports to the GCC vs to all other markets |
+| **23.4%** | Share of imports in six products that each relied on one country for ≥ 60% |
+| **95% → 56%** | Australia's share of alumina imports, as new suppliers stepped in |
+
+Full results, with method and limitations, are in `books/07_conflict_impact.ipynb`.
+
+## Notebooks
+
+Run in order. Every notebook ends with a **Findings** section.
+
+| # | Notebook | Question |
+|---|---|---|
+| 01 | `01_data_cleaning.ipynb` | Combine and standardise the iGA source files into one dataset |
+| 02 | `02_data_quality.ipynb` | Structure, coverage, invalid values and value distribution |
+| 03 | `03_trade_composition.ipynb` | What does Bahrain trade? (trade types, categories, products) |
+| 04 | `04_trends_and_events.ipynb` | Monthly trends, seasonality and external events |
+| 05 | `05_trading_partners.ipynb` | With whom? (partners, concentration, GCC vs non-GCC) |
+| 06 | `06_trade_balance.ipynb` | Trade balance, coverage ratio and growth |
+| 07 | `07_conflict_impact.ipynb` | **Impact of the 2026 conflict** (main analysis) |
+| 08 | `08_presentation_charts.ipynb` | Rebuilds every chart in the carousel from the data |
+
+## Project structure
 
 ```
 books/
-├── 00_external_events.ipynb        # timeline of regional events
-├── 01_combined_cleaning.ipynb      # clean + merge raw CSVs → parquet
-├── 02_data_understanding.ipynb
-├── 03_univariate_analysis.ipynb
-├── 04_bivariate_analysis.ipynb
-├── 05_multivariate_analysis.ipynb
-├── 06_financial_analysis.ipynb
-├── 07_event_analysis.ipynb
-├── 08_preesentation_charts.ipynb   # final charts for the presentation
-├── scripts/                        # cleaning function, mappings, plotly theme
-├── slides/                         # presentation slides
-├── data/                           # raw CSVs + data/clean/ outputs
-└── media/presentation/             # exported chart PNGs
+├── 01_ … 08_*.ipynb          # analysis notebooks (run in order)
+├── scripts/
+│   ├── analysis.py           # paths, GCC list, study window, compare_years()
+│   ├── cleaning_function.py  # source-file cleaning helpers
+│   ├── mappings.py           # Arabic months, country and commodity name mappings
+│   └── plotly_theme.py       # "metro" chart theme matching the slides
+├── data/                     # raw iGA CSVs; data/clean/ holds the cleaned parquet
+└── media/presentation/       # carousel chart PNGs written by notebook 08
+slides/
+├── We_Rely_on_Imports_Research.pdf   # carousel (final presentation)
+└── Bahrain Exports Imports.pdf        # earlier slide deck
 ```
 
 ## Setup
@@ -34,16 +59,23 @@ Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
+cd books
 uv run jupyter lab
 ```
 
-Run the notebooks in order, starting with `01_combined_cleaning.ipynb`, which produces `data/clean/bahrain_imports_exports.parquet`.
+Start JupyterLab from `books/` (or open the notebooks from there) so that `from scripts…` imports resolve. `01_data_cleaning.ipynb` regenerates `data/clean/bahrain_imports_exports.parquet`. The other notebooks only read it.
+
+### Viewing charts on GitHub
+
+`use_metro()` in `scripts/plotly_theme.py` stores every figure twice: as an interactive Plotly figure (used by JupyterLab) and as a static PNG (shown on GitHub, which cannot run Plotly's JavaScript). Before committing, use **Kernel → Restart Kernel and Run All Cells** so that every output is saved.
+
+The carousel fonts are Archivo Black and Inter. Install them for exact typography in exported PNGs. Otherwise Arial Black and Helvetica are used.
 
 ## Tools
 
-pandas, plotly, pyarrow, kaleido, Jupyter
+pandas, plotly, kaleido, pyarrow, JupyterLab
 
-## AI Use
+## AI use
 
-- Plotly theme was generated by ai to match the the selected slides theme
-- Plots axis and final touches were made by AI
+- The Plotly theme and the carousel chart layouts were generated with AI to match the slide template.
+- AI assisted with the mapping dictionaries, chart finishing and the reorganisation of the notebooks.
