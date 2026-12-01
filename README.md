@@ -82,6 +82,8 @@ Start JupyterLab from `books/` (or open the notebooks from there) so that `from 
 
 Every push to `master` (and, temporarily, `fix`) triggers `.github/workflows/pages.yml`, which re-runs notebooks 02–08, renders them as themed web pages and publishes the site. `docs/` is generated and not committed.
 
+The site also has a **Data** page where visitors can download the cleaned dataset (Parquet, or zipped CSV), with a column dictionary.
+
 One-time setup: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site appears at `https://<user>.github.io/<repo>/`. If a notebook fails, the workflow fails and the previous site stays online.
 
 ### Viewing charts on GitHub

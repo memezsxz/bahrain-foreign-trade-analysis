@@ -139,3 +139,4 @@ def use_metro(static_png: bool = True):
     pio.templates.default = "metro"
     if static_png:
         pio.renderers.default = "plotly_mimetype+png"
+        pio.renderers["png"].scale = 2   # 2x pixels so the PNG stays sharp on high-density screens

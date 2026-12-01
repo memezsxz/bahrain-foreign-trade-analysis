@@ -3,12 +3,16 @@
 Run from the project root after re-running the notebooks:
     uv run python books/scripts/build_site.py
 
-GitHub Pages: Settings -> Pages -> Deploy from a branch -> <branch> / docs
+Published by .github/workflows/pages.yml (Settings -> Pages -> Source: GitHub Actions).
 """
 import html
 import json
 import re
+import shutil
+import zipfile
 from pathlib import Path
+
+import pandas as pd
 
 from nbconvert import HTMLExporter
 from pygments.formatters import HtmlFormatter
@@ -16,6 +20,22 @@ from pygments.formatters import HtmlFormatter
 ROOT = Path(__file__).resolve().parents[2]
 BOOKS = ROOT / "books"
 DOCS = ROOT / "docs"
+CLEAN_PARQUET = BOOKS / "data" / "clean" / "bahrain_imports_exports.parquet"
+
+# Column dictionary for the cleaned dataset (shown on the Data page)
+COLUMNS = [
+    ("year", "integer", "Calendar year of the record (2021–2026)"),
+    ("month", "integer", "Calendar month, 1–12"),
+    ("date", "date", "First day of the record's month"),
+    ("trade_type", "text", "<code>import</code>, <code>export</code> (domestic export) or <code>re-export</code>"),
+    ("commodity_no", "integer", "8-digit national commodity code (the first two digits are the HS chapter)"),
+    ("commodity_name", "text", "Commodity description (upper case)"),
+    ("commodity_category", "text", "HS-section category derived from the chapter (16 groups)"),
+    ("country_code", "text", "ISO 3166-1 alpha-2 code of the trading partner"),
+    ("country_name", "text", "Trading partner name (upper case)"),
+    ("price_bhd", "number", "Declared value in Bahraini dinars (BHD)"),
+    ("weight_kg", "number", "Net weight in kilograms"),
+]
 
 SITE_TITLE = "Bahrain Non-Oil Trade"
 NOTEBOOKS = [
@@ -102,6 +122,16 @@ nav.pager a { text-decoration: none; font-family: "Archivo Black", "Arial Black"
 .cards li:nth-child(4n+4) { border-color: var(--green); }
 .cards a { font-family: "Archivo Black", "Arial Black", sans-serif; font-size: 18px; text-decoration: none; }
 .cards p { margin: 6px 0 0; color: var(--muted); }
+
+/* data page */
+.downloads { display: flex; gap: 14px; flex-wrap: wrap; margin: 18px 0; }
+.download {
+  display: inline-block; padding: 12px 20px; border-radius: 6px; text-decoration: none;
+  background: var(--ink); color: var(--cream); font-family: "Archivo Black", "Arial Black", sans-serif;
+}
+.download small { display: block; font-family: Inter, sans-serif; font-size: 12px; opacity: 0.8; }
+.download.alt { background: var(--red); }
+.output_html td, .output_html th { white-space: nowrap; }
 footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px; }
 
 /* keep wide content inside the page on small screens */
@@ -141,7 +171,7 @@ PAGE = """<!doctype html>
 
 def nav_bar(current=None):
     links = [f'<a class="brand" href="index.html">{SITE_TITLE}</a>']
-    for name, label in NOTEBOOKS:
+    for name, label in NOTEBOOKS + [("data", "Data")]:
         cls = "stop current" if name == current else "stop"
         links.append(f'<a class="{cls}" href="{name}.html">{label}</a>')
     return '<nav class="top">' + "".join(links) + "</nav>"
@@ -206,11 +236,76 @@ commodities and supply relationships. The main comparison is February–Septembe
 </table>
 <h2>Notebooks</h2>
 <ul class="cards">{''.join(cards)}</ul>
+<h2>Data</h2>
+<p>The cleaned dataset used in every notebook can be downloaded from the <a href="data.html">Data page</a>.</p>
 """
     (DOCS / "index.html").write_text(PAGE.format(title="Home", site=SITE_TITLE, css=CSS, pygments=pygments_css,
                                                  nav=nav_bar(), body=index_body, pager=""))
     (DOCS / ".nojekyll").write_text("")   # serve files as-is, no Jekyll processing
     print("wrote docs/index.html")
+
+    build_data_page(pygments_css)
+
+
+def mb(path):
+    return f"{path.stat().st_size / 1e6:.0f} MB"
+
+
+def build_data_page(pygments_css):
+    """Copy the cleaned dataset into docs/data/ (Parquet + zipped CSV) and write data.html."""
+    out = DOCS / "data"
+    out.mkdir(exist_ok=True)
+
+    parquet = out / "bahrain_imports_exports.parquet"
+    shutil.copy(CLEAN_PARQUET, parquet)
+
+    df = pd.read_parquet(CLEAN_PARQUET)
+    csv_zip = out / "bahrain_imports_exports_csv.zip"
+    with zipfile.ZipFile(csv_zip, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("bahrain_imports_exports.csv", df.to_csv(index=False))
+
+    rows = "".join(f"<tr><td><code>{c}</code></td><td>{t}</td><td>{d}</td></tr>" for c, t, d in COLUMNS)
+    sample = df.head(5).to_html(index=False, classes="dataframe", border=0)
+
+    body = f"""
+<h1>Data</h1>
+<p>The cleaned, combined dataset produced by <a href="01_data_cleaning.html">notebook 01</a>:
+Bahrain's monthly non-oil imports, domestic exports and re-exports by commodity and trading partner.</p>
+<table>
+<tr><th>Records</th><td>{len(df):,}</td></tr>
+<tr><th>Period</th><td>{df["date"].min():%B %Y} – {df["date"].max():%B %Y} (2026 covers January–September)</td></tr>
+<tr><th>Source</th><td>Bahrain Open Data Portal, Information &amp; eGovernment Authority (iGA)</td></tr>
+</table>
+
+<h2>Download</h2>
+<div class="downloads">
+  <a class="download" href="data/{parquet.name}" download>Parquet<small>{mb(parquet)} · pandas, R, Power BI, DuckDB</small></a>
+  <a class="download alt" href="data/{csv_zip.name}" download>CSV (zipped)<small>{mb(csv_zip)} · any tool</small></a>
+</div>
+<p><b>Note.</b> The CSV has {len(df):,} rows, more than Excel's limit of 1,048,576 rows. Use Python, R, Power BI or a database to open the full file, or filter it first.</p>
+<p>In Python:</p>
+<div class="input_area"><pre>import pandas as pd
+df = pd.read_parquet("bahrain_imports_exports.parquet")</pre></div>
+
+<h2>Columns</h2>
+<table>
+<tr><th>Column</th><th>Type</th><th>Description</th></tr>
+{rows}
+</table>
+
+<h2>Sample</h2>
+<div class="output_html">{sample}</div>
+
+<h2>Notes</h2>
+<ul>
+<li>Each record is one commodity × partner × month × trade type.</li>
+<li>Values are declared customs values. Oil trade is not included.</li>
+<li>One record has a negative value and 23 have zero value (see <a href="02_data_quality.html">notebook 02</a>). They are kept as published.</li>
+</ul>
+"""
+    (DOCS / "data.html").write_text(PAGE.format(title="Data", site=SITE_TITLE, css=CSS, pygments=pygments_css,
+                                                nav=nav_bar("data"), body=body, pager=""))
+    print(f"wrote docs/data.html, docs/data/ ({mb(parquet)} parquet, {mb(csv_zip)} csv zip)")
 
 
 if __name__ == "__main__":
