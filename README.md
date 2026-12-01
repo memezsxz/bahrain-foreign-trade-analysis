@@ -2,7 +2,9 @@
 
 Analysis of Bahrain's non-oil trade (imports, domestic exports and re-exports), January 2021 – September 2026, and of how the 2026 regional conflict (the blockage of the Strait of Hormuz) affected trading partners, commodities and supply relationships.
 
-**Research by Maryam Fadhel & Batool Alsayed.** Data: Bahrain Open Data Portal, Information & eGovernment Authority (iGA).
+**Research by [Maryam Fadhel](https://www.linkedin.com/in/dev-maryam-fadhel/) & [Batool Alsayed](https://www.linkedin.com/in/batool-yusuf-894056301/).** Data: Bahrain Open Data Portal, Information & eGovernment Authority (iGA).
+
+**🌐 Website: [bahrain-trade.projects.memef.dev](https://bahrain-trade.projects.memef.dev)** – all notebooks with interactive charts, plus a download of the cleaned dataset.
 
 ## Research question
 
@@ -85,7 +87,7 @@ Every push to `master` (and, temporarily, `fix`) triggers `.github/workflows/pag
 
 The site also has a **Data** page where visitors can download the cleaned dataset (Parquet, or zipped CSV), with a column dictionary.
 
-One-time setup: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site appears at `https://<user>.github.io/<repo>/`. If a notebook fails, the workflow fails and the previous site stays online.
+One-time setup: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is served at **https://bahrain-trade.projects.memef.dev** (custom domain: a `CNAME` record to `memezsxz.github.io`, set under Settings → Pages → Custom domain). If a notebook fails, the workflow fails and the previous site stays online.
 
 ### Viewing charts on GitHub
 
