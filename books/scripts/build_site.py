@@ -247,6 +247,7 @@ PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · {site}</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>{css}{pygments}
@@ -299,6 +300,18 @@ def notebook_summary(path):
     title = re.search(r"^# (.+)$", first, re.M).group(1)
     objective = re.search(r"\*\*(?:Objective|Research question)\.\*\* (.+)", first)
     return title, objective.group(1) if objective else ""
+
+
+# Favicon: the Bahrain flag (red with a white serrated band of five points), drawn as SVG
+# rather than the 🇧🇭 emoji, because Windows has no flag emoji and would show "BH" instead.
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <clipPath id="r"><rect x="0" y="20" width="100" height="60" rx="8"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect x="0" y="20" width="100" height="60" fill="#CE1126"/>
+    <polygon fill="#FFFFFF" points="0,20 25,20 40,26 25,32 40,38 25,44 40,50 25,56 40,62 25,68 40,74 25,80 0,80"/>
+  </g>
+</svg>
+"""
 
 
 # ---------- interactive charts ----------
@@ -393,6 +406,7 @@ commodities and supply relationships. The main comparison is February–Septembe
     (DOCS / "index.html").write_text(PAGE.format(head_extra="", body_extra="", authors=AUTHOR_LINKS, title="Home", site=SITE_TITLE, css=CSS, pygments=pygments_css,
                                                  accent=HOME_COLOR, nav=nav_bar(), body=index_body, pager=""))
     (DOCS / ".nojekyll").write_text("")   # serve files as-is, no Jekyll processing
+    (DOCS / "favicon.svg").write_text(FAVICON_SVG)
     print("wrote docs/index.html")
 
     build_data_page(pygments_css)
