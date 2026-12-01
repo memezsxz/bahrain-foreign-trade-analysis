@@ -76,6 +76,7 @@ Start JupyterLab from `books/` (or open the notebooks from there) so that `from 
 | `make notebooks` | Re-runs notebooks 02–08 in order (outputs saved into the files) |
 | `make site` | Renders the notebooks into `docs/` (open `docs/index.html` to preview) |
 | `make all` | Both of the above |
+| `make serve` | Builds the site and previews it at http://localhost:8000 |
 | `make clean-data` | Re-runs `01_data_cleaning` to rebuild the parquet. Only needed when the raw data or the cleaning changes. |
 
 ### Website (GitHub Pages)
