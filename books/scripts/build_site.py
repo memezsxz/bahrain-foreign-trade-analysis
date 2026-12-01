@@ -422,14 +422,24 @@ def build():
 <h1>Bahrain's Non-Oil Trade and the 2026 Regional Conflict</h1>
 <p>Analysis of Bahrain's imports, domestic exports and re-exports from January 2021 to September 2026,
 and of how the 2026 regional conflict (the blockage of the Strait of Hormuz) affected trading partners,
-commodities and supply relationships. The main comparison is February–September 2026 against the same months of 2025.</p>
+commodities and supply relationships.</p>
+<h2>Periods and units</h2>
+<table>
+<thead><tr><th>Comparison</th><th>Period</th></tr></thead>
+<tr><td>Main comparison</td><td>Feb–Sep 2025 vs 2026 (YoY)</td></tr>
+<tr><td>GCC vs rest of world recovery</td><td>Monthly YoY, Oct 2025 – Sep 2026 (each month vs the same month a year earlier)</td></tr>
+</table>
+<p>All percentages and "m" figures are declared trade value in BHD (<code>price_bhd</code>), not counts or weight.
+The GCC is defined by country code: AE, SA, KW, OM, QA.</p>
 <h2>Key findings</h2>
 <table>
 <thead><tr><th>Figure</th><th>Meaning</th></tr></thead>
 <tr><td><b>55.7%</b></td><td>Imports' share of non-oil trade value before the conflict (Feb–Sep 2025)</td></tr>
-<tr><td><b>−26.3%</b></td><td>Change in total non-oil trade, Feb–Sep 2026 vs 2025</td></tr>
-<tr><td><b>+21.7% / −35.4%</b></td><td>Imports from GCC partners vs from all other partners</td></tr>
-<tr><td><b>+0.3% / −47.5%</b></td><td>Domestic exports to the GCC vs to all other markets</td></tr>
+<tr><td><b>−26.3%</b></td><td>Change in total non-oil trade value, Feb–Sep 2025 vs 2026 (YoY)</td></tr>
+<tr><td><b>+21.7% / −35.4%</b></td><td>Import value from GCC partners vs from the rest of the world</td></tr>
+<tr><td><b>+0.3% / −47.5%</b></td><td>Domestic export value to the GCC vs to the rest of the world</td></tr>
+<tr><td><b>+34.9% / −14.9%</b></td><td>September 2026 import value vs September 2025: GCC vs rest of the world</td></tr>
+<tr><td><b>21.2%</b></td><td>Share of Feb–Sep 2025 imports in six raw materials processed for export (alumina, iron ore, petroleum coke calcined and not calcined, pitch coke, aluminium fluoride)</td></tr>
 <tr><td><b>23.4%</b></td><td>Share of imports in six products that each relied on one country for at least 60%</td></tr>
 <tr><td><b>95% → 56%</b></td><td>Australia's share of alumina imports, as new suppliers stepped in</td></tr>
 </table>

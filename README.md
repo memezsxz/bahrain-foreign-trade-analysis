@@ -8,16 +8,20 @@ Analysis of Bahrain's non-oil trade (imports, domestic exports and re-exports), 
 
 ## Research question
 
-The 2026 regional conflict raised concerns about Bahrain's supply-chain resilience. This study compares February–September 2026 with February–September 2025 to identify the most affected commodities, trading partners and potential supply-chain vulnerabilities.
+The 2026 regional conflict raised concerns about Bahrain's supply-chain resilience. This study compares **Feb–Sep 2025 vs 2026 (YoY)** to identify the most affected commodities, trading partners and potential supply-chain vulnerabilities. The GCC vs rest-of-world recovery is tracked as monthly YoY change, October 2025 – September 2026.
+
+All percentages and "m" figures are declared trade value in BHD (`price_bhd`), not counts or weight. The GCC is defined by country code (AE, SA, KW, OM, QA).
 
 ## Key findings
 
 | | |
 |---|---|
 | **55.7%** | Imports' share of non-oil trade value before the conflict (Feb–Sep 2025) |
-| **−26.3%** | Change in total non-oil trade, Feb–Sep 2026 vs 2025 |
-| **+21.7% / −35.4%** | Imports from GCC partners vs from all other partners |
-| **+0.3% / −47.5%** | Domestic exports to the GCC vs to all other markets |
+| **−26.3%** | Change in total non-oil trade value, Feb–Sep 2025 vs 2026 (YoY) |
+| **+21.7% / −35.4%** | Import value from GCC partners vs from the rest of the world |
+| **+0.3% / −47.5%** | Domestic export value to the GCC vs to the rest of the world |
+| **+34.9% / −14.9%** | September 2026 import value vs September 2025: GCC vs rest of the world |
+| **21.2%** | Share of imports in six raw materials processed for export (alumina, iron ore, petroleum coke ×2, pitch coke, aluminium fluoride) |
 | **23.4%** | Share of imports in six products that each relied on one country for ≥ 60% |
 | **95% → 56%** | Australia's share of alumina imports, as new suppliers stepped in |
 
