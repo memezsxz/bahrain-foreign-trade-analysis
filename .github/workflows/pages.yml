@@ -1,0 +1,61 @@
+# Re-runs the analysis notebooks (02-08), renders them to HTML and publishes the site.
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+name: Build and deploy site
+
+on:
+  push:
+    branches: [master, fix]   # TODO: remove `fix` after merging into master
+  workflow_dispatch:   # allows a manual run from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Install Chrome for chart export (kaleido)
+        run: uv run plotly_get_chrome -y
+
+      - name: Install chart fonts (Archivo Black, Inter)
+        run: |
+          mkdir -p ~/.local/share/fonts
+          curl -sL -o ~/.local/share/fonts/ArchivoBlack-Regular.ttf \
+            https://github.com/google/fonts/raw/main/ofl/archivoblack/ArchivoBlack-Regular.ttf
+          curl -sL -o ~/.local/share/fonts/Inter.ttf \
+            "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf"
+          fc-cache -f
+
+      - name: Run notebooks and build site
+        run: make all
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

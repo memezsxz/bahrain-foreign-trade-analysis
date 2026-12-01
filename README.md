@@ -45,9 +45,13 @@ books/
 │   ├── analysis.py           # paths, GCC list, study window, compare_years()
 │   ├── cleaning_function.py  # source-file cleaning helpers
 │   ├── mappings.py           # Arabic months, country and commodity name mappings
-│   └── plotly_theme.py       # "metro" chart theme matching the slides
+│   ├── plotly_theme.py       # "metro" chart theme matching the slides
+│   └── build_site.py         # renders the notebooks into docs/ for GitHub Pages
+Makefile                       # make notebooks / site / all / clean-data
+.github/workflows/pages.yml    # CI: run notebooks, build and deploy the site
 ├── data/                     # raw iGA CSVs; data/clean/ holds the cleaned parquet
 └── media/presentation/       # carousel chart PNGs written by notebook 08
+docs/                          # generated site (not committed; built by `make site` / CI)
 slides/
 ├── We_Rely_on_Imports_Research.pdf   # carousel (final presentation)
 └── Bahrain Exports Imports.pdf        # earlier slide deck
@@ -64,6 +68,21 @@ uv run jupyter lab
 ```
 
 Start JupyterLab from `books/` (or open the notebooks from there) so that `from scripts…` imports resolve. `01_data_cleaning.ipynb` regenerates `data/clean/bahrain_imports_exports.parquet`. The other notebooks only read it.
+
+### Common commands
+
+| Command | What it does |
+|---|---|
+| `make notebooks` | Re-runs notebooks 02–08 in order (outputs saved into the files) |
+| `make site` | Renders the notebooks into `docs/` (open `docs/index.html` to preview) |
+| `make all` | Both of the above |
+| `make clean-data` | Re-runs `01_data_cleaning` to rebuild the parquet. Only needed when the raw data or the cleaning changes. |
+
+### Website (GitHub Pages)
+
+Every push to `master` (and, temporarily, `fix`) triggers `.github/workflows/pages.yml`, which re-runs notebooks 02–08, renders them as themed web pages and publishes the site. `docs/` is generated and not committed.
+
+One-time setup: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site appears at `https://<user>.github.io/<repo>/`. If a notebook fails, the workflow fails and the previous site stays online.
 
 ### Viewing charts on GitHub
 
