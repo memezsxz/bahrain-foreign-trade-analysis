@@ -21,9 +21,14 @@ TRADE_TYPES = ["import", "export", "re-export"]
 # Gulf Cooperation Council partners (ISO-2 codes; Bahrain itself is the reporter)
 GCC_CODES = ["SA", "AE", "KW", "OM", "QA"]
 
-# Conflict study window: February-September, compared across 2025 and 2026.
-# 2026 data ends in September, so the same eight months are used for both years.
-STUDY_MONTHS = list(range(2, 10))
+# Conflict study window: January-September, compared across 2025 and 2026 (YoY).
+# 2026 data ends in September, so the same nine months are used for both years.
+# The window is split at the start of the Strait of Hormuz blockade (late February / early March 2026):
+STUDY_MONTHS = list(range(1, 10))
+PERIODS = {
+    "Jan–Feb": [1, 2],              # before the blockade
+    "Mar–Sep": list(range(3, 10)),  # since the blockade began (not one uniform closure, see notebook 07)
+}
 BASE_YEAR, CONFLICT_YEAR = 2025, 2026
 
 # Last complete calendar year (2026 covers January-September only)
@@ -70,6 +75,19 @@ def compare_years(df: pd.DataFrame, by, value: str = "price_bhd", min_base: floa
     base = out[BASE_YEAR].where(out[BASE_YEAR] >= min_base)
     out["pct_change"] = pct_change(out[CONFLICT_YEAR], base)
     return out.reset_index()
+
+
+def compare_periods(df: pd.DataFrame, by, value: str = "price_bhd", min_base: float = 10_000) -> pd.DataFrame:
+    """% change (YoY) per group for the whole window and for each sub-period in PERIODS.
+
+    Returns one row per group with columns: Jan–Sep, Jan–Feb, Mar–Sep.
+    """
+    window = study_window(df)
+    out = {"Jan–Sep": compare_years(window, by, value, min_base).set_index(by)["pct_change"]}
+    for name, months in PERIODS.items():
+        part = window[window["month"].isin(months)]
+        out[name] = compare_years(part, by, value, min_base).set_index(by)["pct_change"]
+    return pd.DataFrame(out)
 
 
 def to_millions(s):

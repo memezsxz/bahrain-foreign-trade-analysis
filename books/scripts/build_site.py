@@ -426,22 +426,24 @@ commodities and supply relationships.</p>
 <h2>Periods and units</h2>
 <table>
 <thead><tr><th>Comparison</th><th>Period</th></tr></thead>
-<tr><td>Main comparison</td><td>Feb–Sep 2025 vs 2026 (YoY)</td></tr>
+<tr><td>Main comparison</td><td>Jan–Sep 2025 vs 2026 (YoY)</td></tr>
+<tr><td>Before the blockade</td><td>Jan–Feb 2025 vs 2026</td></tr>
+<tr><td>Since the blockade began</td><td>Mar–Sep 2025 vs 2026 (not one continuous closure; timeline in notebook 07)</td></tr>
 <tr><td>GCC vs rest of world recovery</td><td>Monthly YoY, Oct 2025 – Sep 2026 (each month vs the same month a year earlier)</td></tr>
 </table>
-<p>All percentages and "m" figures are declared trade value in BHD (<code>price_bhd</code>), not counts or weight.
-The GCC is defined by country code: AE, SA, KW, OM, QA.</p>
+<p>All percentages and "m" figures are declared trade value in BHD (<code>price_bhd</code>), not counts or weight, so changes reflect both quantities and prices.
+The GCC is defined by country code: AE, SA, KW, OM, QA. Non-oil: crude oil and fuel exports are not in the data.</p>
 <h2>Key findings</h2>
 <table>
 <thead><tr><th>Figure</th><th>Meaning</th></tr></thead>
-<tr><td><b>55.7%</b></td><td>Imports' share of non-oil trade value before the conflict (Feb–Sep 2025)</td></tr>
-<tr><td><b>−26.3%</b></td><td>Change in total non-oil trade value, Feb–Sep 2025 vs 2026 (YoY)</td></tr>
-<tr><td><b>+21.7% / −35.4%</b></td><td>Import value from GCC partners vs from the rest of the world</td></tr>
-<tr><td><b>+0.3% / −47.5%</b></td><td>Domestic export value to the GCC vs to the rest of the world</td></tr>
+<tr><td><b>55.5%</b></td><td>Imports' share of non-oil trade value before the conflict (Jan–Sep 2025)</td></tr>
+<tr><td><b>−23.1%</b></td><td>Change in total non-oil trade value, Jan–Sep 2025 vs 2026 (YoY): +1.8% in Jan–Feb, −30.2% in Mar–Sep</td></tr>
+<tr><td><b>+26.2% / −31.9%</b></td><td>Import value from GCC partners vs from the rest of the world (Mar–Sep: +17.2% / −39.5%; the GCC rise started in late 2025)</td></tr>
+<tr><td><b>−2.4% / −41.9%</b></td><td>Domestic export value to the GCC vs to the rest of the world</td></tr>
 <tr><td><b>+34.9% / −14.9%</b></td><td>September 2026 import value vs September 2025: GCC vs rest of the world</td></tr>
-<tr><td><b>21.2%</b></td><td>Share of Feb–Sep 2025 imports in six raw materials processed for export (alumina, iron ore, petroleum coke calcined and not calcined, pitch coke, aluminium fluoride)</td></tr>
-<tr><td><b>23.4%</b></td><td>Share of imports in six products that each relied on one country for at least 60%</td></tr>
-<tr><td><b>95% → 56%</b></td><td>Australia's share of alumina imports, as new suppliers stepped in</td></tr>
+<tr><td><b>21.6%</b></td><td>Share of Jan–Sep 2025 imports in six raw materials processed for export (alumina, iron ore, petroleum coke calcined and not calcined, pitch coke, aluminium fluoride)</td></tr>
+<tr><td><b>25.6%</b></td><td>Share of imports in the five largest products that relied on one country for at least 60% (alumina, iron ore, gold jewellery, gold ingots, smartphones)</td></tr>
+<tr><td><b>96% → 64%</b></td><td>Australia's share of alumina imports; new suppliers replaced about a quarter of Australia's loss</td></tr>
 </table>
 <h2>Notebooks</h2>
 <ul class="cards">{''.join(cards)}</ul>

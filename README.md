@@ -8,22 +8,22 @@ Analysis of Bahrain's non-oil trade (imports, domestic exports and re-exports), 
 
 ## Research question
 
-The 2026 regional conflict raised concerns about Bahrain's supply-chain resilience. This study compares **Feb–Sep 2025 vs 2026 (YoY)** to identify the most affected commodities, trading partners and potential supply-chain vulnerabilities. The GCC vs rest-of-world recovery is tracked as monthly YoY change, October 2025 – September 2026.
+The 2026 regional conflict raised concerns about Bahrain's supply-chain resilience. This study compares **Jan–Sep 2025 vs 2026 (YoY)**, split into Jan–Feb (before the Strait of Hormuz blockade) and Mar–Sep (since it began), to identify the most affected commodities, trading partners and potential supply-chain vulnerabilities. The GCC vs rest-of-world recovery is tracked as monthly YoY change, October 2025 – September 2026.
 
-All percentages and "m" figures are declared trade value in BHD (`price_bhd`), not counts or weight. The GCC is defined by country code (AE, SA, KW, OM, QA).
+All percentages and "m" figures are declared trade value in BHD (`price_bhd`), not counts or weight, so changes reflect both quantities and prices. The GCC is defined by country code (AE, SA, KW, OM, QA). Blockade dates and sources are in notebook 07.
 
 ## Key findings
 
 | | |
 |---|---|
-| **55.7%** | Imports' share of non-oil trade value before the conflict (Feb–Sep 2025) |
-| **−26.3%** | Change in total non-oil trade value, Feb–Sep 2025 vs 2026 (YoY) |
-| **+21.7% / −35.4%** | Import value from GCC partners vs from the rest of the world |
-| **+0.3% / −47.5%** | Domestic export value to the GCC vs to the rest of the world |
+| **55.5%** | Imports' share of non-oil trade value before the conflict (Jan–Sep 2025) |
+| **−23.1%** | Change in total non-oil trade value, Jan–Sep 2025 vs 2026 (YoY): +1.8% in Jan–Feb, −30.2% in Mar–Sep |
+| **+26.2% / −31.9%** | Import value from GCC partners vs from the rest of the world (Mar–Sep: +17.2% / −39.5%; the GCC rise started in late 2025) |
+| **−2.4% / −41.9%** | Domestic export value to the GCC vs to the rest of the world |
 | **+34.9% / −14.9%** | September 2026 import value vs September 2025: GCC vs rest of the world |
-| **21.2%** | Share of imports in six raw materials processed for export (alumina, iron ore, petroleum coke ×2, pitch coke, aluminium fluoride) |
-| **23.4%** | Share of imports in six products that each relied on one country for ≥ 60% |
-| **95% → 56%** | Australia's share of alumina imports, as new suppliers stepped in |
+| **21.6%** | Share of imports in six raw materials processed for export (alumina, iron ore, petroleum coke ×2, pitch coke, aluminium fluoride) |
+| **25.6%** | Share of imports in the five largest products that relied on one country for ≥ 60% (alumina, iron ore, gold jewellery, gold ingots, smartphones) |
+| **96% → 64%** | Australia's share of alumina imports; new suppliers replaced about a quarter of Australia's loss |
 
 Full results, with method and limitations, are in `books/07_conflict_impact.ipynb`.
 
