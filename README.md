@@ -53,14 +53,13 @@ books/
 │   ├── mappings.py           # Arabic months, country and commodity name mappings
 │   ├── plotly_theme.py       # "metro" chart theme matching the slides
 │   └── build_site.py         # renders the notebooks into docs/ for GitHub Pages
-Makefile                       # make notebooks / site / all / clean-data
-.github/workflows/pages.yml    # CI: run notebooks, build and deploy the site
 ├── data/                     # raw iGA CSVs; data/clean/ holds the cleaned parquet
 └── media/presentation/       # carousel chart PNGs written by notebook 08
 docs/                          # generated site (not committed; built by `make site` / CI)
 slides/
-├── We_Rely_on_Imports_Research.pdf   # carousel (final presentation)
-└── Bahrain Exports Imports.pdf        # earlier slide deck
+└── We_Rely_on_Imports_Research.pdf   # carousel (final presentation)
+Makefile                       # make notebooks / site / all / clean-data
+.github/workflows/pages.yml    # CI: run notebooks, build and deploy the site
 ```
 
 ## Setup

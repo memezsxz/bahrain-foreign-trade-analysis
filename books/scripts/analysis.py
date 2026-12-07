@@ -48,7 +48,7 @@ def full_years(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def study_window(df: pd.DataFrame) -> pd.DataFrame:
-    """Records from February-September of the base and conflict years."""
+    """Records from January-September of the base and conflict years."""
     return df[df["year"].isin([BASE_YEAR, CONFLICT_YEAR]) & df["month"].isin(STUDY_MONTHS)]
 
 
